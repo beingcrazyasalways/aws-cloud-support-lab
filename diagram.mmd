@@ -1,0 +1,8 @@
+flowchart LR
+  User[User] --> DNS[DNS]
+  DNS --> ALB[Application Load Balancer<br/>public subnets]
+  ALB --> App[App tier ASG<br/>private subnets]
+  App --> RDS[(RDS PostgreSQL<br/>private subnets)]
+  App --> S3[S3 assets bucket<br/>public access blocked]
+  App --> CW[CloudWatch alarm]
+  ALB -. health checks .-> App
